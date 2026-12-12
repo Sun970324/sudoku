@@ -1,40 +1,102 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sudoku League — Email Confirmed</title>
+<title>Sudoku League - Email Confirmed</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1736">
+<link rel="icon" type="image/png" href="img/icon.png">
 <style>
-  body { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem;
-         font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-         color: #1c1c1e; background: #fff; }
-  hr { margin: 3rem 0; border: 0; border-top: 1px solid #d1d1d6; }
-  a { color: #0b62d0; }
-  .lede { color: #6e6e73; }
-  @media (prefers-color-scheme: dark) {
-    body { color: #ececf1; background: #17171a; }
-    hr { border-top-color: #3a3a3e; }
-    a { color: #74a9f5; }
-    .lede { color: #98989d; }
+  /* The web home's look (docs/index.html), the same as open.html: navy, gold,
+     Mulmaru for the pixel type, square corners cut by .px. The fonts and
+     images are the home's own, and this page's text is cut into the font
+     subsets by tool/subset_web_fonts.sh. */
+  @font-face { font-family: "Mulmaru"; src: url("fonts/mulmaru.woff") format("woff"); font-display: swap; }
+  @font-face { font-family: "PretendardSub"; src: url("fonts/pretendard-regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "PretendardSub"; src: url("fonts/pretendard-bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+  :root {
+    --bg: #0a1736; --panel: #12244d; --line: #2a4277;
+    --ink: #eef4ff; --ink-2: #b5c4e6; --gold: #ffc83d;
+    --pixel: "Mulmaru", "PretendardSub", sans-serif;
+    --body: "PretendardSub", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
   }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 var(--body); word-break: keep-all; overflow-wrap: anywhere; }
+  p { margin: 0; }
+  a { color: var(--gold); }
+  .px { clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)); }
+  header.top { border-bottom: 2px solid var(--line); }
+  .bar { max-width: 32rem; height: 64px; margin: 0 auto; padding-inline: var(--gutter);
+         display: flex; align-items: center; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink);
+           text-decoration: none; font: 24px/1 var(--pixel); white-space: nowrap; }
+  .brand img { width: auto; height: 40px; }
+  .lang-toggle { margin-left: auto; min-height: 36px; padding: 6px 10px; font: 14px/1 var(--body);
+                 color: var(--ink-2); background: none; border: 2px solid var(--line);
+                 cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .lang-toggle:hover { color: var(--ink); border-color: var(--ink-2); }
+  .eyebrow { font: 12px/1.5 var(--pixel); letter-spacing: 0.15em; color: var(--gold); }
+  h1 { margin: 8px 0 0; font: 36px/1.25 var(--pixel); font-weight: 400; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badges img { display: block; height: 40px; width: auto; }
+  /* One language at a time. Only the inactive one is hidden, so every element
+     keeps whatever display type it would otherwise have. */
+  html[data-lang="ko"] .en { display: none !important; }
+  html[data-lang="en"] .ko { display: none !important; }
+  @media (max-width: 400px) {
+    h1 { font-size: 24px; line-height: 1.5; }
+  }
+  main { max-width: 32rem; margin: 0 auto; padding: 40px var(--gutter) 56px; }
+  .lead { margin-top: 12px; }
+  .note { margin-top: 20px; padding: 14px 16px; background: var(--panel); color: var(--ink-2); font-size: 15px; }
+  footer { max-width: 32rem; margin: 0 auto; padding: 24px var(--gutter) 40px; border-top: 2px solid var(--line);
+           font-size: 14px; color: var(--ink-2); }
+  footer a { color: var(--ink-2); }
 </style>
+<script>
+  // Language before first paint, so the wrong one never flashes. A stored
+  // choice wins (the same key as the home and open.html); otherwise the
+  // browser's own language decides. localStorage throws in Safari private
+  // mode, so every touch of it is guarded.
+  (function () {
+    var lang = null;
+    try { lang = window.localStorage.getItem('sl_lang'); } catch (e) {}
+    if (lang !== 'ko' && lang !== 'en') {
+      var tag = (navigator.languages && navigator.languages[0]) ||
+                navigator.language || 'en';
+      lang = String(tag).toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+    }
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+  })();
+</script>
 </head>
 <body>
-<h1>이메일 확인 완료</h1>
-<p>계정이 확인됐어요. 이 창은 닫으시고, Sudoku League 앱으로 돌아가 방금 만든
-이메일과 비밀번호로 로그인해주세요.</p>
-<p class="lede">이 페이지는 자동으로 앱을 열지 않아요 — 홈 화면에서 직접
-앱을 다시 열어주세요.</p>
-
-<hr>
-
-<h1>Email confirmed</h1>
-<p>Your account is confirmed. You can close this window and go back to the
-Sudoku League app — sign in with the email and password you just created.</p>
-<p class="lede">This page doesn't open the app automatically — please switch
-back to it from your home screen.</p>
-
-<hr>
-<p><a href="index.html">Sudoku League</a> · <a href="mailto:contact@jaywithme.com">contact@jaywithme.com</a></p>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="img/logo.png" width="103" height="80" alt=""><span class="ko">스도쿠 리그</span><span class="en">Sudoku League</span></a>
+    <!-- The label is the language you would switch *to*. -->
+    <button class="lang-toggle" id="langToggle" type="button"><span class="ko">English</span><span class="en">한국어</span></button>
+  </div>
+</header>
+<main>
+  <p class="eyebrow">EMAIL CONFIRMED</p>
+  <h1><span class="ko">이메일 확인 완료</span><span class="en">Email confirmed</span></h1>
+  <p class="lead"><span class="ko">계정이 확인됐어요. 이 창은 닫으시고, 스도쿠 리그 앱으로 돌아가 방금 만든 이메일과 비밀번호로 로그인해주세요.</span><span class="en">Your account is confirmed. You can close this window and go back to the Sudoku League app, then sign in with the email and password you just created.</span></p>
+  <p class="note px"><span class="ko">이 페이지는 자동으로 앱을 열지 않아요. 홈 화면에서 직접 앱을 다시 열어주세요.</span><span class="en">This page doesn’t open the app automatically. Please switch back to it from your home screen.</span></p>
+</main>
+<footer><a href="index.html"><span class="ko">스도쿠 리그</span><span class="en">Sudoku League</span></a> · <a href="mailto:contact@jaywithme.com">contact@jaywithme.com</a></footer>
+<script>
+  document.getElementById('langToggle').addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-lang') === 'ko' ? 'en' : 'ko';
+    document.documentElement.setAttribute('data-lang', next);
+    document.documentElement.lang = next;
+    try { window.localStorage.setItem('sl_lang', next); } catch (e) {}
+  });
+</script>
 </body>
 </html>
