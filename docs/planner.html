@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스도쿠 리그 2027 플래너 - 무료 PDF</title>
+<!--
+  The 2027 planner download page (owner, 2026-12-16). Hand-written, like
+  email-confirmed.html; published with the rest of docs/ by
+  tool/publish_policy_pages.sh, which also mirrors it to sudoku.jaywithme.com.
+
+  The PDFs are not in this repository: they are assets of the release
+  `planner-2027` on the public repo Sun970324/sudoku (50 MB would otherwise sit
+  in three repositories' history). Replace a file there with
+  `gh release upload planner-2027 <file> --clobber -R Sun970324/sudoku`, same
+  name, and this page needs no change. Downloads are counted twice: GitHub
+  keeps a count per asset (tool/planner_downloads.sh prints it), and each
+  button is a GoatCounter click event `planner-download/<edition>`.
+
+  The covers in img/planner/ are each PDF's first page (tool: render it with
+  PDFKit, cwebp -q 82). The look is the web home's, as open.html's.
+-->
+<meta name="description" content="스도쿠 53판이 들어 있는 태블릿용 2027 플래너 PDF를 무료로 받으세요. 판마다 있는 QR로 앱에서 보상도 받아요.">
+<link rel="canonical" href="https://sudoku.jaywithme.com/planner.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1736">
+<link rel="icon" type="image/png" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sudoku.jaywithme.com/planner.html">
+<meta property="og:title" content="스도쿠 리그 2027 플래너 - 무료 PDF">
+<meta property="og:description" content="스도쿠 53판이 들어 있는 태블릿용 플래너, 세 가지 판을 무료로 받으세요.">
+<meta property="og:image" content="https://sudoku.jaywithme.com/img/planner/og.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="768">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="스도쿠 리그 2027 플래너 - 무료 PDF">
+<meta name="twitter:description" content="스도쿠 53판이 들어 있는 태블릿용 플래너, 세 가지 판을 무료로 받으세요.">
+<meta name="twitter:image" content="https://sudoku.jaywithme.com/img/planner/og.jpg">
+<style>
+  @font-face { font-family: "Mulmaru"; src: url("fonts/mulmaru.woff") format("woff"); font-display: swap; }
+  @font-face { font-family: "PretendardSub"; src: url("fonts/pretendard-regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "PretendardSub"; src: url("fonts/pretendard-bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+  :root {
+    --bg: #0a1736; --panel: #12244d; --line: #2a4277;
+    --ink: #eef4ff; --ink-2: #b5c4e6; --gold: #ffc83d;
+    --pixel: "Mulmaru", "PretendardSub", sans-serif;
+    --body: "PretendardSub", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 var(--body); word-break: keep-all; overflow-wrap: anywhere; }
+  p { margin: 0; }
+  a { color: var(--gold); }
+  img { display: block; max-width: 100%; height: auto; }
+  .px { clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-inline: var(--gutter); }
+  header.top { border-bottom: 2px solid var(--line); }
+  .bar { height: 64px; display: flex; align-items: center; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink);
+           text-decoration: none; font: 24px/1 var(--pixel); white-space: nowrap; }
+  .brand img { width: auto; height: 40px; }
+  .lang-toggle { margin-left: auto; min-height: 36px; padding: 6px 10px; font: 14px/1 var(--body);
+                 color: var(--ink-2); background: none; border: 2px solid var(--line);
+                 cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .lang-toggle:hover { color: var(--ink); border-color: var(--ink-2); }
+
+  main { padding: 40px 0 64px; }
+  .eyebrow { font: 12px/1.5 var(--pixel); letter-spacing: 0.15em; color: var(--gold); }
+  h1 { margin: 8px 0 0; font: 36px/1.25 var(--pixel); font-weight: 400; }
+  .lead { max-width: 640px; margin-top: 12px; color: var(--ink-2); }
+
+  .editions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+  .ed { display: flex; flex-direction: column; padding: 14px 14px 16px; background: var(--panel); }
+  .ed img { width: 100%; aspect-ratio: 4 / 3; }
+  .ed .tag { margin-top: 14px; font: 12px/1.5 var(--pixel); letter-spacing: 0.12em; color: var(--gold); }
+  .ed h2 { margin: 4px 0 0; font: 24px/1.3 var(--pixel); font-weight: 400; }
+  .ed .desc { margin-top: 8px; color: var(--ink-2); font-size: 15px; }
+  .ed .meta { margin-top: 8px; color: var(--ink-2); font-size: 13px; }
+  .ed .get { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: auto;
+             padding: 0 16px; background: var(--gold); color: var(--bg);
+             font: 700 16px/1.3 var(--body); text-decoration: none; }
+  .ed .get:hover { background: #ffd463; }
+  .ed .spacer { flex: 1 1 auto; min-height: 16px; }
+
+  .howto { margin: 48px 0 14px; font: 12px/1.5 var(--pixel); color: var(--ink-2); letter-spacing: 0.2em; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+  .steps li { display: flex; gap: 16px; padding: 18px 20px; background: var(--panel); }
+  .steps .num { flex: none; font: 24px/1 var(--pixel); color: var(--gold); }
+  .steps b { display: block; font-size: 17px; }
+  .steps p { margin-top: 4px; color: var(--ink-2); font-size: 15px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .badges img { height: 40px; width: auto; }
+
+  /* One language at a time. Only the inactive one is hidden, so every element
+     keeps whatever display type it would otherwise have. */
+  html[data-lang="ko"] .en { display: none !important; }
+  html[data-lang="en"] .ko { display: none !important; }
+  @media (max-width: 860px) {
+    .editions { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
+  }
+  @media (max-width: 400px) {
+    h1 { font-size: 24px; line-height: 1.5; }
+  }
+</style>
+<script>
+  // Language before first paint, so the wrong one never flashes. A stored
+  // choice wins (the same key as the home and open.html); otherwise the
+  // browser's own language decides. localStorage throws in Safari private
+  // mode, so every touch of it is guarded.
+  (function () {
+    var lang = null;
+    try { lang = window.localStorage.getItem('sl_lang'); } catch (e) {}
+    if (lang !== 'ko' && lang !== 'en') {
+      var tag = (navigator.languages && navigator.languages[0]) ||
+                navigator.language || 'en';
+      lang = String(tag).toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+    }
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="img/logo.png" width="103" height="80" alt=""><span class="ko">스도쿠 리그</span><span class="en">Sudoku League</span></a>
+    <!-- The label is the language you would switch *to*. -->
+    <button class="lang-toggle" id="langToggle" type="button"><span class="ko">English</span><span class="en">한국어</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">2027 PLANNER · FREE PDF</p>
+  <h1><span class="ko">2027 스도쿠 플래너</span><span class="en">The 2027 Sudoku Planner</span></h1>
+  <p class="lead"><span class="ko">태블릿 필기 앱에서 쓰는 무료 PDF 플래너예요. 일주일에 한 판씩, 한 해 동안 풀 스도쿠 53판이 들어 있어요. 쓰는 방식에 맞는 판을 골라 받으세요.</span><span class="en">A free PDF planner for tablet note-taking apps, with 53 sudoku puzzles to solve over the year, one a week. Pick the edition that fits how you plan.</span></p>
+
+  <div class="editions">
+    <section class="ed px">
+      <img src="img/planner/basic.webp" width="720" height="540" alt="">
+      <p class="tag">BASIC EDITION</p>
+      <h2><span class="ko">기본판</span><span class="en">Basic</span></h2>
+      <p class="desc"><span class="ko">연간 목표, 월간 달력, 주간 페이지와 주마다 스도쿠 한 판. 독서·영화 기록과 노트도 있어요.</span><span class="en">Yearly goals, monthly calendars and weekly pages with a sudoku each week, plus book and movie logs and notes.</span></p>
+      <p class="meta"><span class="ko">141쪽 · 영어 표기 · 10MB</span><span class="en">141 pages · English · 10 MB</span></p>
+      <div class="spacer"></div>
+      <a class="get px" href="https://github.com/Sun970324/sudoku/releases/download/planner-2027/sudoku-league-planner-2027-basic.pdf" data-goatcounter-click="planner-download/basic"><span class="ko">PDF 받기</span><span class="en">Download PDF</span></a>
+    </section>
+    <section class="ed px">
+      <img src="img/planner/daily.webp" width="720" height="540" alt="">
+      <p class="tag">DAILY EDITION</p>
+      <h2><span class="ko">데일리판</span><span class="en">Daily</span></h2>
+      <p class="desc"><span class="ko">기본판에 하루 한 쪽씩, 시간별 일정·할 일·메모·감사 일기 페이지를 더했어요.</span><span class="en">Everything in Basic, plus a page for every day: hourly schedule, to-dos, notes and gratitude.</span></p>
+      <p class="meta"><span class="ko">505쪽 · 영어 표기 · 25MB</span><span class="en">505 pages · English · 25 MB</span></p>
+      <div class="spacer"></div>
+      <a class="get px" href="https://github.com/Sun970324/sudoku/releases/download/planner-2027/sudoku-league-planner-2027-daily.pdf" data-goatcounter-click="planner-download/daily"><span class="ko">PDF 받기</span><span class="en">Download PDF</span></a>
+    </section>
+    <section class="ed px">
+      <img src="img/planner/study.webp" width="720" height="540" alt="">
+      <p class="tag">STUDENT EDITION</p>
+      <h2><span class="ko">스터디 플래너</span><span class="en">Study Planner</span></h2>
+      <p class="desc"><span class="ko">시간표, 시험·평가 기록, 오답 노트가 있는 공부용 플래너. 매일 쓰는 공부 페이지가 들어 있어요.</span><span class="en">A planner for studying, with a timetable, test records and a mistake notebook, and a study page for every day.</span></p>
+      <p class="meta"><span class="ko">494쪽 · 한국어 표기 · 15MB</span><span class="en">494 pages · Korean · 15 MB</span></p>
+      <div class="spacer"></div>
+      <a class="get px" href="https://github.com/Sun970324/sudoku/releases/download/planner-2027/sudoku-league-study-planner-2027.pdf" data-goatcounter-click="planner-download/study"><span class="ko">PDF 받기</span><span class="en">Download PDF</span></a>
+    </section>
+  </div>
+
+  <h2 class="howto"><span class="ko">이렇게 써요</span><span class="en">HOW IT WORKS</span></h2>
+  <ol class="steps">
+    <li class="px"><span class="num">1</span><div><b><span class="ko">필기 앱에서 열어요</span><span class="en">Open it in a note-taking app</span></b><p><span class="ko">PDF를 받아 태블릿의 필기 앱으로 가져가세요. 위쪽 탭과 목차를 누르면 그 달, 그 주로 바로 넘어가요.</span><span class="en">Import the PDF into a note-taking app on your tablet. Tap the tabs and the index to jump straight to a month or a week.</span></p></div></li>
+    <li class="px"><span class="num">2</span><div><b><span class="ko">일주일에 한 판 풀어요</span><span class="en">Solve one puzzle a week</span></b><p><span class="ko">브론즈로 시작해 실버, 골드, 다이아까지 분기마다 한 단계씩 어려워져요.</span><span class="en">It starts at Bronze and steps up each quarter, through Silver and Gold to Diamond.</span></p></div></li>
+    <li class="px"><span class="num">3</span><div><b><span class="ko">QR로 보상을 받아요</span><span class="en">Claim rewards with the QR code</span></b><p><span class="ko">판마다 있는 QR을 찍고 앱에서 노란 칸의 숫자를 넣으면 확인돼요. 분기마다 칭호를, 53판을 모두 채우면 종이비행기 완료 연출을 받아요.</span><span class="en">Scan the QR code by each puzzle and enter the digits of its yellow box in the app. Each quarter earns a title, and all 53 earn the paper plane finish.</span></p>
+      <div class="badges">
+        <a href="https://apps.apple.com/app/apple-store/id6794986328?pt=129224023&amp;ct=web-planner&amp;mt=8" data-goatcounter-click="store-ios/web-planner"><img class="ko" src="img/badges/apple_ko.svg" width="120" height="40" alt="App Store에서 다운로드"><img class="en" src="img/badges/apple_en.svg" width="120" height="40" alt="Download on the App Store"></a>
+        <a href="https://play.google.com/store/apps/details?id=jaywithme.sudoku&amp;utm_source=sudoku.jaywithme.com&amp;utm_medium=web&amp;utm_campaign=web-planner" data-goatcounter-click="store-android/web-planner"><img class="ko" src="img/badges/gp_ko.png" width="135" height="40" alt="Google Play에서 다운로드"><img class="en" src="img/badges/gp_en.png" width="135" height="40" alt="Get it on Google Play"></a>
+      </div></div></li>
+  </ol>
+</main>
+
+<script>
+  document.getElementById('langToggle').addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-lang') === 'ko' ? 'en' : 'ko';
+    document.documentElement.setAttribute('data-lang', next);
+    document.documentElement.lang = next;
+    try { window.localStorage.setItem('sl_lang', next); } catch (e) {}
+  });
+</script>
+<script>
+  // Count only the canonical host: not a local preview, not github.io.
+  // The download buttons are click events (data-goatcounter-click).
+  if (location.hostname === 'sudoku.jaywithme.com') {
+    var gc = document.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    gc.dataset.goatcounter = 'https://jaywithme.goatcounter.com/count';
+    document.head.appendChild(gc);
+  }
+</script>
+</body>
+</html>

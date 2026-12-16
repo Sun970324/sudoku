@@ -346,6 +346,10 @@ header.top { border-bottom: 2px solid var(--line); }
 .sb-app-card .t { flex: 1 1 auto; min-width: 0; }
 .sb-app-card b { display: block; font-size: 14px; }
 .sb-app-card .go { font: 12px/1 var(--pixel); color: var(--gold); }
+/* The 2027 planner card (Korean home only): a link, so no button chrome. */
+a.sb-app-card { text-decoration: none; }
+.sb-app-card img.planner-thumb { width: 48px; height: 36px; border-radius: 0; }
+.sb-app-card small { display: block; color: var(--ink-2); font-size: 12px; }
 
 /* End screens (sudoku.js fills the card). */
 .sb-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(4, 10, 28, 0.82); }
@@ -648,6 +652,11 @@ footer .copy-r { margin-left: auto; }
         <span class="t"><b>앱 다운로드하고 리딤코드 받기</b></span>
         <span class="go" aria-hidden="true">▸</span>
       </button>
+      <a class="sb-app-card" href="planner.html" data-goatcounter-click="planner-card">
+        <img class="planner-thumb" src="img/planner/thumb.webp" width="48" height="36" alt="">
+        <span class="t"><b>2027 스도쿠 플래너 무료 받기</b><small>스도쿠 53판이 든 태블릿용 PDF</small></span>
+        <span class="go" aria-hidden="true">▸</span>
+      </a>
     </section>
   </div>
   <div id="sb-modal" class="sb-modal" data-nosnippet hidden></div>

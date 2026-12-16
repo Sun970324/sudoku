@@ -346,6 +346,10 @@ header.top { border-bottom: 2px solid var(--line); }
 .sb-app-card .t { flex: 1 1 auto; min-width: 0; }
 .sb-app-card b { display: block; font-size: 14px; }
 .sb-app-card .go { font: 12px/1 var(--pixel); color: var(--gold); }
+/* The 2027 planner card (Korean home only): a link, so no button chrome. */
+a.sb-app-card { text-decoration: none; }
+.sb-app-card img.planner-thumb { width: 48px; height: 36px; border-radius: 0; }
+.sb-app-card small { display: block; color: var(--ink-2); font-size: 12px; }
 
 /* End screens (sudoku.js fills the card). */
 .sb-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(4, 10, 28, 0.82); }
@@ -630,6 +634,7 @@ footer .copy-r { margin-left: auto; }
         <span class="t"><b>Lade die App und hol dir einen Einlösecode</b></span>
         <span class="go" aria-hidden="true">▸</span>
       </button>
+
     </section>
   </div>
   <div id="sb-modal" class="sb-modal" data-nosnippet hidden></div>
